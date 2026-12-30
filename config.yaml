@@ -1,0 +1,45 @@
+# Reproducibility and environment
+seed: 42
+env:
+  id: LunarLander-v3
+  num_envs: 8
+  max_episode_steps: 1000
+
+network:
+  hidden_sizes: [64, 64]
+  activation: tanh
+  shared: false
+
+ppo:
+  # 8 envs * 128 steps = 1024 transitions per iteration.
+  # 1,048,576 is exactly 1024 iterations.
+  total_timesteps: 1048576
+  num_steps: 128
+  learning_rate: 0.00025
+  anneal_lr: true
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  entropy_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  update_epochs: 4
+  minibatch_size: 256
+  normalize_advantages: true
+  value_clip: true
+
+train:
+  device: cpu
+  output_dir: runs
+  run_name: lunar_lander
+  checkpoint_interval: 10
+  log_interval: 1
+  torch_num_threads: 4
+  # Set to a checkpoint path or "auto" to resume automatically.
+  resume: null
+
+evaluation:
+  episodes: 100
+  seed: 123
+  deterministic: true
+  render_mode: null

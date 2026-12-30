@@ -1,0 +1,6 @@
+# Python 3.11 on macOS arm64
+torch>=2.2.0,<3.0.0
+gymnasium[box2d]==1.1.1
+numpy>=1.24.0,<2.0.0
+PyYAML>=6.0.0,<7.0.0
+tensorboard>=2.14.0,<3.0.0
